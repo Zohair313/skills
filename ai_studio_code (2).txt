@@ -1,0 +1,156 @@
+# Design Tokens & Layout Specifications
+
+## 1. Palette & Surface Alternation
+
+```css
+:root {
+  --base-color--warm-beige: #f1ebdf;
+  --base-color--dusty-sand: #e5dccf;
+  --base-color--black: #111111;
+  --base-color--grey: #585858;
+  --base-color--white: #ffffff;
+  --base-color--error-red: #f8e4e4;
+  --base-color--error-red-dark: #3b0b0b;
+
+  --background-color--background-primary: var(--base-color--black);
+  --background-color--background-secondary: var(--base-color--dusty-sand);
+  --background-color--background-tertiary: var(--base-color--warm-beige);
+  --background-color--background-alternate: var(--base-color--white);
+
+  --text-color--text-primary: var(--base-color--black);
+  --text-color--text-secondary: var(--base-color--grey);
+  --text-color--text-alternate: var(--base-color--white);
+
+  --border-color--border-primary: var(--base-color--black);
+  --border-color--border-alternate: var(--base-color--white);
+}
+```
+
+### Section Background Rhythm
+1. `Hero` (`265vh`, `position: sticky; top: 0`) -> `#f1ebdf`
+2. `About` (`z-index: 2`, 10% opacity clinic photo backdrop) -> `#f1ebdf`
+3. `Principles` (`1fr 1fr`, 4 sticky `100vh` left cards + sticky `100svh` right text) -> `#e5dccf`
+4. `Services` (`col-4` top full-width `24vw` + `is-grid-4` bottom `28vw`) -> `#f1ebdf`
+5. `Results` (`1fr 1fr 1fr`, `gap: 0.1em`, 4 left tiles `18.95em` + 1 right tile `38em` spanning 2 rows) -> `#f1ebdf`
+6. `Experience` (`800vh` total: `450vh` horizontal sticky scrub + `350vh` 6-frame scattered collage) -> `#e5dccf`
+7. `Teams` (6-column centered wrapper, `width: 70%`) -> `#f1ebdf`
+8. `Testimonials` (`1fr auto`, slider left + `26em x 35.2em` portrait right) -> `#e5dccf`
+9. `CTA` (`400vh` sticky container, `45em x 30em` split reveal card) -> `#f1ebdf`
+10. `Footer` (2-col top: nav/hours/socials left + subscribe card/address right) -> `#e5dccf`
+
+---
+
+## 2. Fluid Typography & Spacing Scale
+
+### Desktop (`>= 992px`)
+- `body`: `font-size: 1vw; line-height: 1.5; font-family: "Inter Tight", sans-serif;`
+- `h1` / `.heading-style-h1`: `4em`, `Baskervville`, `line-height: 1.1`, `font-weight: 500`
+- `h2` / `.heading-style-h2`: `3em`, `Baskervville`, `line-height: 1.2`, `font-weight: 500`
+- `h3`: `2em`, `Baskervville`, `line-height: 1.2`, `font-weight: 500`
+- `.text-size-small`: `0.85vw`
+- `.text-size-medium`: `1.25em`
+- `.text-size-large`: `1.5em`
+- `.padding-global`: `padding-left: 5vw; padding-right: 5vw;`
+
+### Tablet (`<= 991px`)
+- `body`: `font-size: 1rem`
+- `h1`: `3.5rem`, `h2`: `2.5rem`, `h3`: `1.75rem`
+- `.section_home_hero`: `height: auto; position: static;`
+- `.home_hero-container`: `grid-template-columns: 1fr; height: auto; position: static;`
+- `.home_hero-image-content`: `width: 100%; height: 90vh; min-height: 40rem; position: relative;`
+- `.section_home_principles`: `grid-template-columns: 1fr;` with right text column reordered first (`order: -9999`)
+- `.home_experience-first-images-item`: `display: none` (falls back cleanly to vertical scattered collage)
+- `.home_services-collection-list.is-grid-4`: `grid-template-columns: 1fr 1fr`
+- `.nav_menu`, `.nav_cta`, `.nav_phone`: hidden; `.nav_phone-mobile`, `.nav_menu-trigger-mobile`: shown
+
+### Landscape Mobile (`<= 767px`)
+- `h1`: `2.5rem`, `h2`: `1.75rem`, `h3`: `1.5rem`
+- `.padding-global`: `padding-left: 4.5vw; padding-right: 4.5vw;`
+- `.section-cta_card`: stacked flex column (`width: 19rem`)
+
+### Portrait Mobile (`<= 479px`)
+- `.home_results-content-grid`: `grid-template-columns: 1fr`
+- `.home_services-collection-list.is-grid-4`: `grid-template-columns: 1fr`
+- `.home_about-highlight`: `grid-template-columns: 1fr 1fr` (3rd item spans 2 cols)
+- `.home_experience-second-image-flex`: stacked column with centered responsive widths
+
+---
+
+## 3. Essential Structural CSS for Animations
+
+### Rolling Text Button Structure
+```css
+.button {
+  border-radius: 25em;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 0.8em 1.5em;
+  font-weight: 500;
+  display: inline-block;
+}
+.button.is-secondary {
+  border: 0.1em solid #111111;
+  background-color: transparent;
+  color: #111111;
+}
+.button_text-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.button_text.is-absolute {
+  position: absolute;
+  inset: 0%;
+}
+```
+
+### Dual-Layer Icon Lift (Socials, Nav Phone, Service Arrows)
+```css
+.button-icon_component {
+  border: 0.1em solid #111111;
+  border-radius: 25em;
+  width: 3vw;
+  height: 3vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.button-icon_icon-wrapper,
+.home_services-icon {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.button-icon_icon.is-absolute,
+.home_services-icon-image.is-absolute,
+.nav-phone-text-icon_icon.is-absolute {
+  position: absolute;
+  inset: 0%;
+}
+```
+
+### Sticky Scroll Containers
+```css
+/* Hero */
+.section_home_hero { height: 265vh; position: sticky; top: 0; }
+.home_hero-container { height: 100vh; position: sticky; top: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.home_hero-image-content { width: 50%; height: 100%; position: absolute; inset: 0% 0% 0% auto; }
+.home_hero-image-ix-trigger { margin-top: 100vh; position: absolute; inset: 0%; z-index: -1; }
+
+/* Principles */
+.section_home_principles { display: grid; grid-template-columns: 1fr 1fr; }
+.home_principles-images-sticky { height: 100vh; position: sticky; top: 0; }
+.home_principles-content { height: 100svh; position: sticky; top: 0; display: flex; align-items: center; }
+
+/* Experience Horizontal */
+.home_experience-content { height: 800vh; position: relative; }
+.home_experience-first-images-wrapper { height: 450vh; position: sticky; top: 0; }
+.home_experience-fist-images { height: 100vh; position: sticky; top: 0; overflow: hidden; }
+.home_experience-first-images-list { display: flex; height: 100%; padding: 5em; gap: 5em; }
+.home_experience-first-images-item { width: 100%; height: 100%; flex: none; }
+
+/* Final CTA */
+.section-cta_component { height: 400vh; position: relative; }
+.section-cta_container { height: 100vh; position: sticky; top: 0; }
+```

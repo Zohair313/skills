@@ -1,0 +1,154 @@
+---
+name: clinic-editorial-ui
+description: >-
+  Builds a luxury, calm editorial website for ANY medical, dental, dermatology,
+  medspa, aesthetic, physiotherapy, ophthalmology, or wellness clinic—in ANY
+  frontend stack (Vanilla HTML/CSS/JS, React, Next.js, Vue, Svelte, or Astro).
+  Includes the complete Warm Beige & Dusty Sand design system, fluid viewport
+  typography, Lenis smooth scroll, GSAP ScrollTrigger scrub choreography,
+  SplitText word/character reveals, horizontal gallery scrubbing, sticky
+  split-stack principles, and rolling-text micro-interactions.
+---
+
+# Universal Clinic Editorial UI Skill (Framework-Agnostic)
+
+Use this skill to generate a complete, high-craft editorial clinic website for **any clinical specialty** using **any frontend framework** (or pure HTML/CSS/JS). The user only provides their clinic info—everything else (copy, layout, alternating surfaces, and all 12 GSAP/Lenis animation groups) is wired automatically.
+
+---
+
+## 1. Framework & Specialty Selection
+
+1. **Detect or Ask Frontend Target**:
+   - **Vanilla HTML + CSS + JS** (no framework required — works via ESM CDN or Vite)
+   - **React / Vite** (`useLayoutEffect`)
+   - **Next.js App Router** (`'use client'` + `useLayoutEffect`)
+   - **Vue 3 / Nuxt** (`onMounted` + `onUnmounted`)
+   - **Svelte / SvelteKit** (`onMount` returning cleanup)
+   - **Astro** (`<script>` client module)
+   If the user doesn't specify a stack, default to **Vanilla HTML/CSS/JS** (zero framework overhead) or match the existing repo's framework.
+
+2. **Quick-Start Clinic Intake (Fill Info -> Website Done)**:
+   Extract from the user's message and auto-fill any missing items with calm, trustworthy, specialty-accurate clinical copy:
+
+```yaml
+brand:
+  name: "Clinic Name"
+  specialty: "e.g., Dental Studio / Dermatology / MedSpa / Physiotherapy / Eye Care / Hair Restoration / Wellness Clinic"
+  city_country: "City, Country"
+  phone: "+XX XXX XXX XXXX"
+  email: "hello@clinic.com"
+  booking_url: "https://..." # WhatsApp, Calendly, Doctolib, JaneApp, or #book
+  map_url: "https://..."
+  address_lines: ["Street & Suite", "Postal Code, City, Country"]
+  hours: "Monday – Saturday: 9 AM – 7 PM"
+  socials: { instagram, youtube, facebook, whatsapp }
+
+theme_overrides: # Optional — defaults to Signature Warm Editorial
+  surface_primary: "#f1ebdf"    # Warm Beige
+  surface_secondary: "#e5dccf"  # Dusty Sand
+  ink_primary: "#111111"        # Deep Obsidian
+  ink_secondary: "#585858"      # Stone Grey
+  ink_alternate: "#ffffff"      # Crisp White
+  font_display: "Baskervville"  # Serif H1-H3
+  font_body: "Inter Tight"      # Sans UI & Body
+
+sections:
+  hero:
+    headline: "6-9 word serif headline tailored to the specialty"
+    body: "18-24 word calm clinical philosophy"
+    primary_cta: "Book Consultation"
+    secondary_cta: "Our Treatments"
+    overlay_headline: "5-7 word serif statement shown on scroll expansion"
+  about:
+    statement: "16-22 word editorial mission headline"
+    highlights: # 3 icon + short caption items
+      - "Evidence-based, minimally invasive care."
+      - "Treatment plans tailored to you."
+      - "Natural, lasting clinical outcomes."
+  principles:
+    headline: "Our Principles, Guiding Every Visit."
+    subheadline: "15-20 word patient-care foundation"
+    cards: # 4 sticky full-height photo cards
+      - { title: "...", description: "..." }
+  services:
+    headline: "Our Treatments"
+    cta: "Explore All Treatments"
+    items: # 5 items: 01 is full-width featured, 02-05 are 4-column row
+      - { number: "01", title: "...", href: "..." }
+  results:
+    headline: "Real Outcomes, Thoughtfully Delivered"
+    items: # 5 bento items: 4 standard (2x2 left) + 1 tall 2-row feature (right col)
+      - { tags: ["Tag 1"] }
+  experience:
+    headline: "Designed Around You / Every step, thoughtfully considered"
+    horizontal_slides: 4 clinic environment photos # slide 4 zooms 1->1.3 + reveals overlay text
+    overlay_statement: "10-14 word calm patient journey statement"
+    scattered_gallery: 6 asymmetric editorial frames
+  teams:
+    headline: "The Specialists Behind Your Care"
+    subheadline: "16-22 word clinical team intro"
+    cta: "Meet The Team"
+    members: # 2 centered cards (or 3-5 grid)
+      - { name: "Dr. ...", role: "Lead Specialist", href: "..." }
+  testimonials:
+    headline: "What our Patients Say"
+    rating: "4.9"
+    rating_caption: "Trusted by hundreds of patients."
+    items: # 4-6 patient quotes
+      - { quote: "...", name: "...", role: "..." }
+  cta_section:
+    scrub_headline: "Better [specialty] care begins here."
+    card_headline: "Begin Your Care With Confidence"
+    card_body: "12-16 word calm booking invitation"
+    card_cta: "Book Consultation"
+```
+
+---
+
+## 2. Visual Design System & Layout Rhythm
+
+Follow `references/design-tokens.md` for all CSS variables and responsive breakpoints (`>= 992px`, `<= 991px`, `<= 767px`, `<= 479px`):
+
+1. **Alternating Surface Rhythm**:
+   `Hero` (`#f1ebdf`) → `About` (`#f1ebdf` w/ `10%` opacity photo texture) → `Principles` (`#e5dccf`) → `Services` (`#f1ebdf`) → `Results` (`#f1ebdf`) → `Experience` (`#e5dccf`) → `Teams` (`#f1ebdf`) → `Testimonials` (`#e5dccf`) → `CTA` (`#f1ebdf`) → `Footer` (`#e5dccf`).
+2. **Typography & Fluid Desktop Scale**:
+   - Load Google Fonts `Baskervville` (display serif H1–H3) and `Inter Tight` (sans UI/body).
+   - Desktop (`>= 992px`): `body { font-size: 1vw; }` so `em` spacing and type scale proportionally. Mobile (`<= 991px`): switches to `1rem` base.
+3. **Editorial Sharpness vs. Pill Controls**:
+   - Photos, service cards, result tiles, and testimonial cards use `0px` corners (except `0.5em` rounded avatars).
+   - Buttons & circular icon buttons use `border-radius: 25em` with `0.1em solid #111` borders or `#111` fill.
+   - Result badges use sharp rectangular `#e5dccf` tags (`padding: 0.35em 0.75em`), never candy pills.
+
+---
+
+## 3. Complete Animation & Interaction Choreography
+
+All animations live in one **pure DOM + GSAP + Lenis module** (`animations.js`) that works identically in Vanilla JS, React, Next.js, Vue, Svelte, or Astro. See `references/animations-template.md` for the full code.
+
+| # | Section / Element | Trigger & Mode | Motion Specification |
+|---|---|---|---|
+| 1 | **Hero Load** | Page load timeline (`0.5s`) | Navbar drops (`y: -100% -> 0%`); H1 `SplitText` words stagger (`0.75s`); dual CTAs stagger (`1s`); body text rises (`y: 25% -> 0%`, `1.25s`). |
+| 2 | **Navbar Auto-Hide** | Scroll scrub (`top 1% -> 1% top`, `0.8`) | `.nav_component` slides `y: 0% -> -100%` on scroll. |
+| 3 | **Hero Split-to-Fullscreen** | Desktop sticky `265vh` scrub (`0.8`) | Left copy fades `100% -> 0%`; right photo expands `width: 50% -> 100%`; overlay deepens `60% -> 100%`; serif overlay headline reveals word-by-word. |
+| 4 | **About Mission** | Scroll (`top 50%`) | Centered H2 `SplitText` words fade in with `stagger: { amount: 0.5, from: 'random' }`; 3 highlight items rise `y: 15% -> 0%`. |
+| 5 | **Principles Sticky Stack** | Sticky + Scroll (`top 50%`) | Left column stacks 4 `100vh` sticky photo cards; right column stays pinned (`100svh`) while heading words + subheadline enter. |
+| 6 | **Services Bento + Hover** | Scroll (`top 50%`) + Desktop hover | Featured `01` card + 4-col row (`02`–`05`) reveal `y: 2.5% -> 0%`. Hover scales photo `1 -> 1.025` & swaps diagonal arrows `(+100%, -100%)` / `(-100%, +100%)`. |
+| 7 | **Results Bento Grid** | Scroll (`top 25%`) | Heading words + 4 left tiles (`y: 1.5% -> 0%`) + 1 tall 2-row right tile (`x: 1% -> 0%`). |
+| 8 | **Experience Horizontal + Collage** | Desktop sticky `450vh` scrub (`0.8`) + `350vh` collage | 4 full-bleed photos scroll horizontally `x: 0% -> -285%`; final photo zooms `scale: 1 -> 1.3`; dark overlay + `SplitText` words reveal; followed by 6 scattered editorial frames. |
+| 9 | **Team Grid + Hover** | Scroll (`top 25%`) + Desktop hover | Cards reveal `y: 5% -> 0%`. Hover shrinks top-left dot bullet `1 -> 0.75` and zooms portrait `1 -> 1.075`. |
+| 10 | **Testimonials Slider** | Scroll (`top 25%`) + Prev/Next controls | Left: heading words + interactive card track (`y: 5% -> 0%`). Right: portrait de-zooms `1.05 -> 1` and `4.9 ★★★★★` rating rises `y: 5% -> 0%`. |
+| 11 | **Final CTA Zoom Scrub** | `400vh` sticky container, scrub (`0.8`) | Center headline fades `100% -> 0%`; background photo scales `0 -> 1` (`opacity: 0 -> 1`); split CTA card fades in (`0 -> 1`). |
+| 12 | **Micro-Interactions** | Desktop hover + Mobile click | **Rolling Text Buttons**: `SplitText` chars roll up (`0% -> -35%` out, `85% -> 0%` in) + `.button` scale `0.98` + nav bullet `0.75`. **Icon Lift**: social/phone icons lift smoothly. **Mobile Drawer**: blurred overlay (`blur(0.75rem)`), top sheet slides `y: -100% -> 0%`. |
+
+---
+
+## 4. Build Execution Workflow
+
+1. **Install or Load GSAP + Lenis**:
+   - Bundler (Vite/Next/Vue/Svelte/Astro): `npm install gsap lenis`
+   - Zero-build Vanilla HTML: import via ESM (`https://esm.sh/gsap`, `https://esm.sh/gsap/ScrollTrigger`, `https://esm.sh/gsap/SplitText`, `https://esm.sh/lenis`).
+2. **Configure HTML & Fonts**: Include `Baskervville` & `Inter Tight` from Google Fonts and set `<title>` + `<meta name="description">` for the target clinic.
+3. **Add Design Tokens & Layout CSS**: Apply `references/design-tokens.md`.
+4. **Render Framework-Agnostic Markup + Interactive Controls**: Follow `references/markup-and-adapters.md` for semantic HTML classes, framework mount snippets, working testimonial carousel arrows, mobile menu drawer, and newsletter form feedback.
+5. **Mount `initAnimations()`** from `references/animations-template.md` using the framework's mount lifecycle and return its `cleanup()` on unmount.
+6. **Verify**: Check desktop (`1440px`) and mobile (`375px`) responsiveness, zero broken images, working interactive controls, and clean build/lint.

@@ -1,0 +1,79 @@
+---
+name: frontend-design
+description: >-
+  Universal frontend design and UI engineering constitution for building
+  distinctive, production-grade web applications, landing pages, SaaS dashboards,
+  e-commerce storefronts, and creative portfolios. Enforces visual hierarchy,
+  anti-slop restraint, typography discipline, responsive spatial math, and
+  60fps motion budgets.
+---
+
+# Universal Frontend Design Skill
+
+Use this skill whenever designing or building any frontend web interface so every screen looks intentionally art-directed rather than generic AI-generated boilerplate.
+
+---
+
+## 1. Core Resolution Order
+
+When visual and functional requirements compete, resolve in this exact priority:
+1. **Function First**: Every button, tab, dropdown, carousel arrow, and form must have a working handler. Zero dead clicks or placeholder boxes.
+2. **Legibility & Accessibility**: WCAG AA contrast ($\ge 4.5:1$ body text, $\ge 3:1$ large text), visible `:focus-visible` rings, $\ge 44\text{px}$ mobile touch targets, and `prefers-reduced-motion` support.
+3. **Layout Integrity**: Design for a full `1440px` desktop viewport and clean mobile collapse (`375px`–`480px`). Zero horizontal overflow, clipped headlines, or awkward multi-line button wrapping (`whitespace-nowrap shrink-0`).
+4. **Spatial & Radius Math**: Outer container padding $\ge$ inner child gap. Button horizontal padding $\approx 2\times$ vertical padding. Nested radius: $r_{\text{inner}} = r_{\text{outer}} - \text{padding}$.
+5. **Domain-Native Aesthetics**: Intentional typography, curated surfaces, and calm visual restraint.
+
+---
+
+## 2. Anti-Slop Rules (What Never to Do)
+
+- **No Generic Purple Gradients or Glassy Card Soup**: Avoid dark-mode neon gradients, glowing `rounded-2xl` cards with 1px translucent borders, and floating stat islands.
+- **No Static Pill Clutter**: Do not wrap tags, dates, categories, or statuses in rounded pastel pills everywhere. Prefer unboxed inline metadata with `·` or `/` separators (or sharp rectangular editorial tags where domain-appropriate).
+- **No Fake Technical Noise**: Never add `// 01_SECTION` code-comment headers, fake status indicators (`ONLINE // LATENCY: 12ms`), decorative pulsing green dots next to headings, or fabricated `"98/100 SCORE"` badges.
+- **No Thick Left Accent Borders**: Avoid `border-l-4` Bootstrap-style callout stripes. Use whitespace, surface shifts, or subtle all-around hairlines (`1px solid rgba(0,0,0,0.08)`).
+- **No Cards Within Cards**: Separate sections and groups with generous whitespace (`2rem`–`5rem`) and hairline dividers rather than nested bordered boxes.
+- **No Ghost Watermarks**: Never place huge low-opacity background words behind headings.
+- **No Orphan Words in Headlines**: Apply `text-wrap: balance` or explicit `max-width` to `h1`–`h2` headings.
+
+---
+
+## 3. Typography & Color Discipline
+
+### The 2+1 Font Rule
+Use at most **2 font families** (1 expressive display + 1 clean body) plus an optional monospace font strictly for tabular metrics/code:
+- **Luxury / Editorial / Clinic**: `Baskervville`, `Playfair Display`, `Fraunces`, `Cormorant Garamond` + `Inter Tight`, `DM Sans`, `Plus Jakarta Sans`
+- **SaaS / Modern Product**: `Plus Jakarta Sans`, `Bricolage Grotesque`, `Manrope`, `Outfit` + `Public Sans`, `DM Sans`
+- **Athletic / Brutalist / Technical**: `Oswald`, `Barlow Condensed`, `Archivo` + `JetBrains Mono` (`tabular-nums`)
+
+### 60-30-10 Color Allocation
+- **60% Dominant Neutral Canvas**: Warm editorial off-white (`#f1ebdf`), crisp paper (`#faf9f6`), or deep ink (`#111111`).
+- **30% Structural Surfaces**: Alternating section bands (e.g., `#e5dccf`), hairline dividers, muted secondary copy (`#585858`).
+- **10% High-Intent Accent**: Concentrated strictly on primary CTAs, active tabs, and focus states.
+- **Media Overlays**: Always add a contrast gradient scrim (`linear-gradient(180deg, transparent 60%, rgba(17,17,17,0.85))`) behind text sitting on photography.
+
+---
+
+## 4. Layout & Navigation Contracts
+
+- **3-Zone Top Bar**: `[Wordmark]` — `[4–5 single-line nav links]` — `[1 primary CTA]`. No multi-row headers, no subtitle badges glued to the logo, no decorative bells/gears.
+- **15% Mobile Sticky Cap**: Fixed headers + bottom bars must never exceed 15% of the mobile viewport height.
+- **Section Rhythm**: Alternate dense text/grid sections with open editorial/media rest sections. Every viewport frame gets **one** clear focal anchor.
+- **2-Column Splits**: Align with `items-stretch` and `object-cover` so media matches copy height cleanly.
+
+---
+
+## 5. Motion & Performance Budgets
+
+- **Compositor-Only**: Animate `transform` (`translate3d`, `scale`, `rotate`), `opacity`, and `clip-path` — avoid animating `top`, `left`, `margin`, or `height` during scroll.
+- **Timing**: UI hover/press feedback settles in `100ms–250ms` (`cubic-bezier(0.16, 1, 0.3, 1)` or `power1.out`).
+- **Zero-Latency Content**: Never block initial above-the-fold text behind long invisible delays; stagger entrance cleanly (`0.5s`–`1.25s`) and always provide clean `ScrollTrigger` / listener cleanup in React `useLayoutEffect`.
+
+---
+
+## 6. Pre-Flight Verification Checklist
+
+1. Every button, link, slider arrow, mobile drawer, and form works interactively.
+2. Zero horizontal scroll on desktop (`1440px`) and mobile (`375px`).
+3. Contrast $\ge 4.5:1$ across light, dark, and photo-overlay surfaces.
+4. All images load cleanly with descriptive `alt` text and `object-cover` framing.
+5. `npm run build` and `npm run lint` pass with 0 errors.
